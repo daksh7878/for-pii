@@ -1,0 +1,409 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For You</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&family=Playfair+Display:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    background: linear-gradient(#17243a, #34445a 55%, #687889);
+    color: #342c32;
+    font-family: 'Playfair Display', serif;
+}
+
+/* SKY */
+.sky {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.stars {
+    position: absolute;
+    width: 2px;
+    height: 2px;
+    background: white;
+    border-radius: 50%;
+    box-shadow:
+        100px 80px white, 240px 160px white,
+        390px 50px white, 520px 190px white,
+        700px 90px white, 850px 210px white,
+        1000px 70px white, 1150px 170px white,
+        1300px 100px white, 1450px 200px white;
+    animation: twinkle 3s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: .3; }
+    to { opacity: 1; }
+}
+
+/* MOUNTAINS */
+.mountain {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 38vh;
+    background: linear-gradient(145deg, #182c36, #101e2a);
+    clip-path: polygon(0 48%, 15% 15%, 28% 42%, 43% 5%,
+    58% 38%, 72% 10%, 88% 40%, 100% 15%, 100% 100%, 0 100%);
+    z-index: 0;
+}
+
+.mountain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(circle at 20% 50%, #f6c9a0 0 2px, transparent 3px),
+      radial-gradient(circle at 50% 35%, #f6c9a0 0 2px, transparent 3px),
+      radial-gradient(circle at 75% 50%, #f6c9a0 0 2px, transparent 3px);
+    background-size: 55px 45px;
+    opacity: .5;
+}
+
+/* CONTENT */
+.scene {
+    position: relative;
+    z-index: 2;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 35px 15px 100px;
+    text-align: center;
+}
+
+.heading {
+    color: #f6e6d5;
+    font-size: clamp(25px, 5vw, 42px);
+    font-weight: 400;
+    margin-bottom: 10px;
+    letter-spacing: 2px;
+}
+
+.subtitle {
+    color: #d8c8c2;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-bottom: 48px;
+}
+
+/* ENVELOPE */
+.envelope-area {
+    position: relative;
+    width: min(340px, 85vw);
+    height: 230px;
+    perspective: 1000px;
+    cursor: pointer;
+    transform: translateY(90px);
+}
+
+.envelope {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 175px;
+    background: #e9cdbb;
+    border-radius: 4px;
+    box-shadow: 0 20px 45px #08131d80;
+}
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    background: linear-gradient(145deg, #f4dfce, #d9b7a5);
+    clip-path: polygon(0 0, 50% 65%, 100% 0, 100% 100%, 0 100%);
+}
+
+.flap {
+    position: absolute;
+    inset: 0;
+    z-index: 6;
+    transform-origin: top;
+    background: #f2d8c6;
+    clip-path: polygon(0 0, 100% 0, 50% 68%);
+    transition: transform 1s ease;
+}
+
+.seal {
+    position: absolute;
+    z-index: 7;
+    left: 50%;
+    top: 62%;
+    transform: translate(-50%, -50%);
+    width: 38px;
+    height: 38px;
+    background: #a95e69;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    color: #fff0e8;
+    font-size: 18px;
+    transition: opacity .4s;
+}
+
+/* LETTER */
+.letter {
+    p strong {
+    font-weight: 700;
+    color: #382b30;
+    }
+    position: absolute;
+    z-index: 3;
+    left: 5%;
+    width: 90%;
+    bottom: 12px;
+    height: 0;
+    overflow: hidden;
+    background: #fff8ed;
+    border-radius: 3px;
+    text-align: left;
+    box-shadow: 0 8px 30px #0002;
+
+    transition:
+      height 1.2s ease,
+      bottom 1.2s ease;
+}
+
+.letter-inner {
+    padding: 32px 25px;
+    opacity: 0;
+    transition: opacity .8s ease .8s;
+}
+
+.letter h2 {
+    font-family: 'Great Vibes', cursive;
+    font-size: 35px;
+    color: #a65e69;
+    font-weight: 400;
+    margin-bottom: 22px;
+}
+
+.letter p {
+    font-size: 16px;
+    line-height: 1.85;
+    color: #51444a;
+    margin-bottom: 18px;
+}
+
+.letter .sign {
+    margin-top: 28px;
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    color: #a65e69;
+}
+
+/* OPEN STATE */
+.envelope-area.open .flap {
+    transform: rotateX(180deg);
+    z-index: 1;
+}
+
+.envelope-area.open .seal {
+    opacity: 0;
+}
+
+.envelope-area.open .letter {
+    height: min(570px, 65vh);
+    bottom: 65px;
+    z-index: 8;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+}
+
+.envelope-area.open .letter-inner {
+    opacity: 1;
+}
+
+.envelope-area.open .envelope-front {
+    z-index: 5;
+}
+
+/* HINT */
+.hint {
+    color: #f4ded0;
+    font-size: 13px;
+    letter-spacing: 1px;
+    margin-top: 28px;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: .5; }
+}
+
+/* CONTINUE BUTTON */
+.continue {
+    margin-top: 30px;
+    padding: 13px 30px;
+    border: 1px solid #e8c9b8;
+    background: transparent;
+    color: #f8e6dc;
+    font-family: inherit;
+    font-size: 14px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .8s;
+}
+
+.envelope-area.open ~ .continue {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* MOBILE */
+@media (max-width: 500px) {
+
+    .scene {
+        padding-top: 25px;
+        padding-bottom: 45px;
+    }
+
+    .subtitle {
+        margin-bottom: 35px;
+    }
+
+    .letter p {
+        font-size: 14px;
+    }
+
+    .letter-inner {
+        padding: 25px 19px;
+    }
+
+    .envelope-area.open .letter {
+        height: min(520px, 60vh);
+        bottom: 65px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+    <div class="stars"></div>
+</div>
+
+<div class="mountain"></div>
+
+<main class="scene">
+
+    <h1 class="heading">A few words from me...</h1>
+    <p class="subtitle">Something I should have said properly.</p>
+
+    <div class="envelope-area" id="envelope">
+
+        <div class="envelope"></div>
+
+        <div class="letter" id="letter">
+            <div class="letter-inner">
+
+                <h2>Hey Priyanshi,</h2>
+
+                <p>
+                    I don't really know how to put this into words,
+                    but I genuinely want to say that I'm sorry.
+                </p>
+
+                <p>
+                    I'm sorry for the things I said or did that made
+                    you feel humiliated. And honestly, it doesn't
+                    sit right with me knowing that someone had to
+                    feel that way because of me.
+                </p>
+
+                <p>
+                    Maybe back then, I didn't realise how much my words
+    and actions were hurting you. But that doesn't make
+    what I did okay. Even if I never meant to hurt you,
+    I understand that I still ended up making you feel bad,
+    and I'm genuinely sorry for that.
+                </p>
+
+                <p>
+                    You didn't deserve to feel disrespected or
+                    embarrassed because of anything connected to me.
+                    I wish I had been more thoughtful, more mature,
+                    and more careful with the way I treated you.
+                </p>
+
+                <p>
+                    <strong>
+                        I'm not writing this to bring our friendship back
+                        from your side, to expect anything from you, or
+                        to make you see things differently. I'm not asking
+                        for another chance. I just wanted to acknowledge
+                        where I went wrong instead of pretending it didn't matter.
+                    </strong>
+                </p>
+
+                <p>
+                    I truly regret making you feel that way.
+                    And I'm sorry that my actions gave you a
+                    reason to experience something like that.
+                </p>
+
+                <p>
+                    You don't owe me a reply, forgiveness,
+                    or anything else. I just hope you know
+                    that this apology is genuine.
+                </p>
+
+                <p>
+                    I hope life treats you kindly, and I genuinely
+                    wish you good things ahead.
+                </p>
+
+                <p class="sign">Take care,<br>DK 🩷</p>
+
+            </div>
+        </div>
+
+        <div class="flap"></div>
+        <div class="envelope-front"></div>
+        <div class="seal">♥</div>
+
+    </div>
+
+    <p class="hint" id="hint">Tap the envelope to open</p>
+
+    <button class="continue" onclick="location.href='ending.html'">
+        Continue →
+    </button>
+
+</main>
+
+<script>
+const envelope = document.getElementById("envelope");
+const hint = document.getElementById("hint");
+
+envelope.addEventListener("click", () => {
+    if (envelope.classList.contains("open")) return;
+
+    envelope.classList.add("open");
+    hint.style.opacity = "0";
+});
+</script>
+
+</body>
+</html>

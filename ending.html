@@ -1,0 +1,843 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>One Last Thing ✦</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #080b20;
+    font-family: 'Montserrat', sans-serif;
+    color: white;
+}
+
+/* NIGHT SKY */
+
+.sky {
+    position: fixed;
+    inset: 0;
+
+    background:
+    radial-gradient(ellipse at 50% 40%,
+    #29213e 0%,
+    #17172e 48%,
+    #080b20 100%);
+}
+
+/* CANVAS */
+
+#universe {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* CITY */
+
+.city {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+
+    width: 100%;
+    height: 30vh;
+
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+
+    z-index: 2;
+    pointer-events: none;
+}
+
+.building {
+    position: relative;
+
+    flex-shrink: 0;
+
+    background: linear-gradient(
+        145deg,
+        #171a32,
+        #090d20
+    );
+
+    border: 1px solid rgba(160,145,200,.08);
+
+    box-shadow: 0 -10px 40px rgba(0,0,0,.2);
+}
+
+.building::before {
+    content: "";
+
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 5px;
+
+    background: rgba(150,140,190,.12);
+}
+
+/* WINDOWS */
+
+.windows {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 9px;
+
+    padding: 17px 12px;
+}
+
+.window {
+    height: 12px;
+    width: 9px;
+
+    background: #302e40;
+
+    border-radius: 1px;
+}
+
+.window.lit {
+    background: #ffdca0;
+
+    box-shadow:
+        0 0 6px rgba(255,210,130,.8),
+        0 0 15px rgba(255,190,100,.3);
+
+    animation: windowGlow 4s infinite alternate;
+}
+
+@keyframes windowGlow {
+    from { opacity: .65; }
+    to { opacity: 1; }
+}
+
+/* ROOFTOPS */
+
+.roof {
+    position: absolute;
+
+    top: -12px;
+    left: 0;
+
+    width: 100%;
+    height: 12px;
+
+    background: #12152a;
+
+    clip-path: polygon(5% 100%, 15% 0, 85% 0, 95% 100%);
+}
+
+/* STREET LIGHTS */
+
+.street {
+    position: absolute;
+
+    bottom: 0;
+    width: 100%;
+    height: 8px;
+
+    background: #101326;
+
+    box-shadow: 0 -5px 25px rgba(160,130,200,.1);
+}
+
+/* MAIN SORRY */
+
+#sorryCanvas {
+    position: fixed;
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 5;
+
+    pointer-events: none;
+}
+
+/* FINAL MESSAGE */
+
+.final-message {
+
+    position: fixed;
+
+    left: 50%;
+    bottom: 33px;
+
+    transform: translateX(-50%) translateY(20px);
+
+    width: 90%;
+    max-width: 650px;
+
+    text-align: center;
+
+    opacity: 0;
+
+    transition: 2s ease;
+
+    z-index: 8;
+
+    pointer-events: none;
+
+}
+
+.final-message.show {
+
+    opacity: 1;
+
+    transform: translateX(-50%) translateY(0);
+
+}
+
+.final-message h2 {
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: clamp(24px, 4vw, 35px);
+
+    font-weight: 400;
+
+    color: #f5dced;
+
+    margin-bottom: 10px;
+
+}
+
+.final-message p {
+
+    font-size: 11px;
+
+    line-height: 2;
+
+    letter-spacing: 1px;
+
+    color: #c6bbd8;
+
+}
+
+.sign {
+
+    margin-top: 10px;
+
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 22px;
+
+    color: #e8c8ed;
+
+}
+
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    .city {
+        height: 25vh;
+    }
+
+    .windows {
+        gap: 6px;
+        padding: 12px 7px;
+    }
+
+    .window {
+        width: 7px;
+        height: 10px;
+    }
+
+    .final-message {
+        bottom: 25px;
+    }
+
+    .final-message p {
+        font-size: 10px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sky"></div>
+
+<canvas id="universe"></canvas>
+
+<canvas id="sorryCanvas"></canvas>
+
+<div class="city" id="city"></div>
+
+<div class="street"></div>
+
+<div class="final-message" id="finalMessage">
+
+    <h2>And that's all I wanted to say.</h2>
+
+    <p>
+        No expectations, no pressure and nothing more to ask.<br>
+        Just a genuine apology from my side.<br>
+        I hope life brings you happiness and good things ahead.
+    </p>
+
+    <div class="sign">
+        Take care, Pii. 🩷
+    </div>
+
+</div>
+
+
+<script>
+
+// =====================================
+// 1. CITY GENERATOR
+// =====================================
+
+const city = document.getElementById("city");
+
+const buildingHeights = [
+    48, 72, 55, 88, 65, 100,
+    75, 52, 90, 60, 82, 45,
+    70, 95, 58, 80
+];
+
+buildingHeights.forEach((height, index) => {
+
+    const building = document.createElement("div");
+
+    building.className = "building";
+
+    building.style.height = height + "%";
+
+    building.style.width =
+        (Math.random() * 35 + 45) + "px";
+
+    building.style.marginLeft = "-1px";
+
+    const roof = document.createElement("div");
+
+    roof.className = "roof";
+
+    building.appendChild(roof);
+
+    const windows = document.createElement("div");
+
+    windows.className = "windows";
+
+    const rows = Math.floor(height / 12);
+
+    for (let i = 0; i < rows * 3; i++) {
+
+        const windowElement = document.createElement("div");
+
+        windowElement.className = "window";
+
+        if (Math.random() > 0.42) {
+
+            windowElement.classList.add("lit");
+
+            windowElement.style.animationDelay =
+                Math.random() * 4 + "s";
+
+        }
+
+        windows.appendChild(windowElement);
+
+    }
+
+    building.appendChild(windows);
+
+    city.appendChild(building);
+
+});
+
+
+// =====================================
+// 2. SKY CANVAS
+// =====================================
+
+const canvas = document.getElementById("universe");
+
+const ctx = canvas.getContext("2d");
+
+let W, H;
+
+function resize() {
+
+    W = window.innerWidth;
+
+    H = window.innerHeight;
+
+    canvas.width = W * devicePixelRatio;
+
+    canvas.height = H * devicePixelRatio;
+
+    ctx.setTransform(
+        devicePixelRatio, 0,
+        0, devicePixelRatio,
+        0, 0
+    );
+
+}
+
+resize();
+
+window.addEventListener("resize", resize);
+
+
+// =====================================
+// 3. BACKGROUND STARS
+// =====================================
+
+const backgroundStars = [];
+
+for (let i = 0; i < 190; i++) {
+
+    backgroundStars.push({
+
+        x: Math.random() * W,
+
+        y: Math.random() * H * 0.85,
+
+        size: Math.random() * 1.8 + .4,
+
+        opacity: Math.random(),
+
+        speed: Math.random() * .025 + .005
+
+    });
+
+}
+
+
+// =====================================
+// 4. FALLING STAR PARTICLES
+// =====================================
+
+const fallingStars = [];
+
+function createFallingStar() {
+
+    fallingStars.push({
+
+        x: Math.random() * W,
+
+        y: -20,
+
+        speed: Math.random() * 2.2 + .8,
+
+        size: Math.random() * 2 + 1,
+
+        length: Math.random() * 35 + 15,
+
+        opacity: Math.random() * .5 + .5,
+
+        drift: Math.random() * .8 + .2
+
+    });
+
+}
+
+
+// =====================================
+// 5. MAIN BRIGHT STAR
+// =====================================
+
+let mainStar = {
+
+    x: W * .72,
+
+    y: H * .20,
+
+    radius: 3,
+
+    opacity: 0
+
+};
+
+let starActivated = false;
+
+let sorryActivated = false;
+
+let starGlow = 0;
+
+
+// =====================================
+// 6. DRAW THE NIGHT SKY
+// =====================================
+
+function drawSky() {
+
+    ctx.clearRect(0, 0, W, H);
+
+
+    // Background stars
+
+    backgroundStars.forEach(star => {
+
+        star.opacity += star.speed;
+
+        const alpha =
+            .3 + Math.abs(Math.sin(star.opacity)) * .7;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            star.x,
+            star.y,
+            star.size,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+            `rgba(255,240,220,${alpha})`;
+
+        ctx.fill();
+
+    });
+
+
+    // Falling star rain
+
+    if (!sorryActivated && Math.random() > .55) {
+
+        createFallingStar();
+
+    }
+
+
+    fallingStars.forEach((star, index) => {
+
+        star.y += star.speed;
+
+        star.x -= star.drift * .35;
+
+        ctx.beginPath();
+
+        ctx.moveTo(star.x, star.y);
+
+        ctx.lineTo(
+            star.x + star.length * .25,
+            star.y - star.length
+        );
+
+        ctx.strokeStyle =
+            `rgba(235,215,255,${star.opacity})`;
+
+        ctx.lineWidth = star.size;
+
+        ctx.stroke();
+
+        if (star.y > H * .75) {
+
+            fallingStars.splice(index, 1);
+
+        }
+
+    });
+
+
+    // Special star glow
+
+    if (starActivated) {
+
+        starGlow = Math.min(starGlow + .012, 1);
+
+        const glow = ctx.createRadialGradient(
+            mainStar.x,
+            mainStar.y,
+            0,
+            mainStar.x,
+            mainStar.y,
+            170 * starGlow
+        );
+
+        glow.addColorStop(0, "rgba(255,255,255,.9)");
+
+        glow.addColorStop(.15, "rgba(255,220,170,.5)");
+
+        glow.addColorStop(.5, "rgba(200,155,255,.2)");
+
+        glow.addColorStop(1, "rgba(200,155,255,0)");
+
+        ctx.fillStyle = glow;
+
+        ctx.beginPath();
+
+        ctx.arc(
+            mainStar.x,
+            mainStar.y,
+            170 * starGlow,
+            0,
+            Math.PI * 2
+        );
+
+        ctx.fill();
+
+
+        // Star itself
+
+        const pulse =
+            1 + Math.sin(Date.now() * .004) * .15;
+
+        ctx.save();
+
+        ctx.translate(mainStar.x, mainStar.y);
+
+        ctx.rotate(Math.PI / 4);
+
+        ctx.shadowBlur = 35;
+
+        ctx.shadowColor = "#fff0c4";
+
+        ctx.fillStyle = "#ffffff";
+
+        ctx.fillRect(
+            -7 * pulse,
+            -7 * pulse,
+            14 * pulse,
+            14 * pulse
+        );
+
+        ctx.restore();
+
+    }
+
+}
+
+
+// =====================================
+// 7. DRAW SORRY USING TINY SORRY WORDS
+// =====================================
+
+const sorryCanvas =
+    document.getElementById("sorryCanvas");
+
+const sctx = sorryCanvas.getContext("2d");
+
+sorryCanvas.width = W * devicePixelRatio;
+
+sorryCanvas.height = H * devicePixelRatio;
+
+sctx.setTransform(
+    devicePixelRatio, 0,
+    0, devicePixelRatio,
+    0, 0
+);
+
+const offscreen = document.createElement("canvas");
+
+const offctx = offscreen.getContext("2d");
+
+let sorryDots = [];
+
+function prepareSorry() {
+
+    offscreen.width = W;
+
+    offscreen.height = H;
+
+    offctx.clearRect(0, 0, W, H);
+
+    const fontSize = Math.min(W * .19, 145);
+
+    offctx.font =
+        `600 ${fontSize}px Georgia`;
+
+    offctx.textAlign = "center";
+
+    offctx.textBaseline = "middle";
+
+    offctx.fillStyle = "white";
+
+    offctx.fillText("SORRY", W / 2, H * .43);
+
+
+    const imageData =
+        offctx.getImageData(0, 0, W, H);
+
+    sorryDots = [];
+
+    for (let y = 0; y < H; y += 6) {
+
+        for (let x = 0; x < W; x += 5) {
+
+            const index = (y * W + x) * 4;
+
+            if (imageData.data[index + 3] > 100) {
+
+                sorryDots.push({
+
+                    x: x,
+
+                    y: y,
+
+                    delay: Math.random() * 1.5
+
+                });
+
+            }
+
+        }
+
+    }
+
+}
+
+prepareSorry();
+
+
+// =====================================
+// 8. REPEATED MINI SORRY WORDS
+// =====================================
+
+let sorryProgress = 0;
+
+function drawSorry() {
+
+    if (!sorryActivated) return;
+
+    sorryProgress = Math.min(
+        sorryProgress + .008,
+        1
+    );
+
+    sctx.clearRect(0, 0, W, H);
+
+    sctx.textAlign = "center";
+
+    sctx.textBaseline = "middle";
+
+    sctx.font = "bold 7px Arial";
+
+    sorryDots.forEach(dot => {
+
+        const progress = Math.max(
+            0,
+            Math.min(
+                1,
+                (sorryProgress * 2 - dot.delay * .25)
+            )
+        );
+
+        if (progress <= 0) return;
+
+        sctx.globalAlpha = progress * .85;
+
+        sctx.shadowBlur = 5;
+
+        sctx.shadowColor = "#f2c9ff";
+
+        sctx.fillStyle = "#fff0d8";
+
+        sctx.fillText(
+            "SORRY",
+            dot.x,
+            dot.y
+        );
+
+    });
+
+    sctx.globalAlpha = 1;
+
+    sctx.shadowBlur = 0;
+
+}
+
+
+// =====================================
+// 9. ANIMATION LOOP
+// =====================================
+
+function animate() {
+
+    drawSky();
+
+    drawSorry();
+
+    requestAnimationFrame(animate);
+
+}
+
+animate();
+
+
+// =====================================
+// 10. CINEMATIC TIMELINE
+// =====================================
+
+
+// First: star shower continues
+
+// Then one star becomes incredibly bright
+
+setTimeout(() => {
+
+    starActivated = true;
+
+}, 5500);
+
+
+// Then the giant SORRY forms from tiny words
+
+setTimeout(() => {
+
+    sorryActivated = true;
+
+}, 8500);
+
+
+// Finally the message appears
+
+setTimeout(() => {
+
+    document.getElementById("finalMessage")
+        .classList.add("show");
+
+}, 11500);
+
+
+// Recalculate the text on resizing
+
+window.addEventListener("resize", () => {
+
+    sorryCanvas.width = W * devicePixelRatio;
+
+    sorryCanvas.height = H * devicePixelRatio;
+
+    sctx.setTransform(
+        devicePixelRatio, 0,
+        0, devicePixelRatio,
+        0, 0
+    );
+
+    prepareSorry();
+
+});
+
+</script>
+
+</body>
+</html>

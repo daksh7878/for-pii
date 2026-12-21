@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>For Pii 🩷</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Background -->
+    <div class="background"></div>
+
+    <!-- Stars are generated using JavaScript -->
+    <div id="stars"></div>
+
+    <!-- Shooting stars -->
+    <div class="shooting-star"></div>
+    <div class="shooting-star star-two"></div>
+
+    <!-- Main content -->
+    <main class="container" id="mainContent">
+
+        <div class="top-label">
+            <span class="tiny-star">✦</span>
+            A LITTLE SOMETHING FOR YOU
+            <span class="tiny-star">✦</span>
+        </div>
+
+        <div class="moon">
+            ☾
+        </div>
+
+        <h1>
+            Hey,<br>
+            <span>Priyanshi.</span>
+        </h1>
+
+        <p class="description">
+            There's something I wanted you to see.
+        </p>
+
+        <div class="password-section">
+
+            <label for="password">
+                A little question before we begin...
+            </label>
+
+            <form id="passwordForm">
+
+                <div class="input-wrapper">
+
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter the password"
+                        autocomplete="off"
+                        required
+                    >
+
+                    <span class="lock-icon">✧</span>
+
+                </div>
+
+                <p class="hint">
+                    Password is the nickname I use for you.
+                </p>
+
+                <button type="submit" id="unlockBtn">
+
+                    <span>Unlock this little world</span>
+
+                    <span class="arrow">→</span>
+
+                </button>
+
+                <p id="errorMessage"></p>
+
+            </form>
+
+        </div>
+
+        <div class="bottom-text">
+            MADE WITH A LITTLE BIT OF THOUGHT
+            <span>✧</span>
+        </div>
+
+    </main>
+
+    <!-- Success transition -->
+    <div id="successScreen">
+
+        <div class="success-content">
+
+            <div class="success-star">✦</div>
+
+            <h2>There you are...</h2>
+
+            <p>Let's begin.</p>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

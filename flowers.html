@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>A Little World For Pii</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+
+<style>
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: #080b20;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+}
+
+/* MIDNIGHT SKY */
+
+.sky {
+    position: fixed;
+    inset: 0;
+
+    background:
+    radial-gradient(ellipse at 50% 70%,
+    #393052 0%,
+    #19182f 45%,
+    #080b20 100%);
+
+    z-index: -5;
+}
+
+#stars {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.star {
+    position: absolute;
+    color: #fff0c9;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: .2;
+        transform: scale(.7);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* INTRO */
+
+.intro {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    z-index: 10;
+
+    pointer-events: none;
+
+    transition: opacity 1.5s ease;
+}
+
+.intro h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(45px, 8vw, 85px);
+    font-weight: 400;
+    text-align: center;
+
+    color: #f4d9ff;
+
+    text-shadow: 0 0 35px #b77aff;
+}
+
+.intro p {
+    margin-top: 15px;
+    font-size: 10px;
+    letter-spacing: 5px;
+    color: #c6b5dc;
+}
+
+.intro.hide {
+    opacity: 0;
+}
+
+/* RAIN CONTAINER */
+
+#rain {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+/* FALLING FLOWERS AND STARS */
+
+.falling {
+    position: absolute;
+    top: 0;
+    left: var(--x);
+
+    font-size: var(--size);
+
+    opacity: 0;
+
+    filter: drop-shadow(0 0 8px rgba(255, 190, 230, .4));
+
+    will-change: transform;
+
+    animation: falling var(--duration) cubic-bezier(.25,.5,.4,1) var(--delay) forwards;
+}
+
+@keyframes falling {
+
+    0% {
+        opacity: 0;
+        transform:
+            translateY(-100px)
+            rotate(0deg)
+            scale(.5);
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 1;
+    }
+
+    90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 1;
+        transform:
+            translateY(var(--landing))
+            rotate(var(--rotation))
+            scale(1);
+    }
+}
+
+/* FLOWER MOUNTAIN */
+
+#mountain {
+    position: absolute;
+    bottom: -80px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    width: 115%;
+    height: 330px;
+
+    border-radius: 50% 50% 0 0;
+
+    background:
+radial-gradient(
+    ellipse at 50% 100%,
+    rgba(244, 173, 221, 0.35),
+    rgba(180, 120, 210, 0.22) 55%,
+    transparent 80%
+);
+
+    opacity: 0;
+
+    transition: opacity 2s ease;
+
+    pointer-events: none;
+}
+
+#mountain.show {
+    opacity: 1;
+}
+
+/* MOUNTAIN SHAKE */
+
+#mountain.shake {
+    animation: mountainShake .12s linear infinite;
+}
+
+@keyframes mountainShake {
+
+    0% {
+        transform: translateX(-50%) translateY(0) rotate(0deg);
+    }
+
+    25% {
+        transform: translateX(-50%) translateY(-4px) rotate(-1deg);
+    }
+
+    50% {
+        transform: translateX(-50%) translateY(3px) rotate(1deg);
+    }
+
+    75% {
+        transform: translateX(-50%) translateY(-3px) rotate(-.5deg);
+    }
+
+    100% {
+        transform: translateX(-50%) translateY(0) rotate(0deg);
+    }
+
+}
+
+/* GLOW FROM MOUNTAIN */
+
+#glow {
+    position: absolute;
+
+    width: 200px;
+    height: 200px;
+
+    left: 50%;
+    bottom: 80px;
+
+    transform: translateX(-50%);
+
+    background: radial-gradient(
+        circle,
+        rgba(255, 174, 225, .75),
+        rgba(188, 115, 255, .2) 45%,
+        transparent 70%
+    );
+
+    filter: blur(15px);
+
+    opacity: 0;
+
+    transition: opacity 2s ease;
+}
+
+#glow.show {
+    opacity: 1;
+}
+
+/* ENVELOPE */
+
+#envelopeArea {
+    position: absolute;
+
+    left: 50%;
+    bottom: 100px;
+
+    transform: translate(-50%, 180px) scale(.6);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    opacity: 0;
+
+    transition:
+        transform 2s cubic-bezier(.2,.8,.2,1),
+        opacity 2s ease;
+
+    z-index: 10;
+
+    pointer-events: none;
+}
+
+#envelopeArea.show {
+    opacity: 1;
+
+    transform: translate(-50%, 0) scale(1);
+
+    pointer-events: auto;
+}
+
+.envelope {
+    width: 190px;
+    height: 130px;
+
+    position: relative;
+
+    background: #f2d6e0;
+
+    border-radius: 5px;
+
+    box-shadow:
+        0 0 25px rgba(255, 165, 215, .5),
+        0 0 70px rgba(203, 145, 255, .25);
+
+    cursor: pointer;
+
+    animation: floatEnvelope 3s ease-in-out infinite;
+}
+
+@keyframes floatEnvelope {
+
+    0%, 100% {
+        margin-top: 0;
+    }
+
+    50% {
+        margin-top: -12px;
+    }
+
+}
+
+.envelope::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: #e8b9ca;
+
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+
+    z-index: 2;
+}
+
+.envelope::after {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: #dca9bd;
+
+    clip-path: polygon(0 100%, 50% 42%, 100% 100%);
+
+    z-index: 3;
+}
+
+.heart {
+    position: absolute;
+
+    top: 48%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    color: #b94379;
+    font-size: 35px;
+
+    z-index: 5;
+
+    text-shadow: 0 0 15px #ff91c4;
+}
+
+.envelope-text {
+    font-family: 'Cormorant Garamond', serif;
+
+    font-size: 25px;
+
+    color: #f9d8eb;
+
+    margin-top: 25px;
+}
+
+.click {
+    font-size: 9px;
+    letter-spacing: 4px;
+
+    color: #bcb0d2;
+
+    margin-top: 10px;
+}
+
+@media(max-width: 500px) {
+
+    #mountain {
+        width: 160%;
+    }
+
+    .envelope {
+        width: 155px;
+        height: 110px;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="sky"></div>
+
+<div id="stars"></div>
+
+<div class="intro" id="intro">
+
+    <h1>A little world<br>for you.</h1>
+
+    <p>MADE OF FLOWERS & STARS</p>
+
+</div>
+
+<div id="rain"></div>
+
+<div id="mountain"></div>
+
+<div id="glow"></div>
+
+<div id="envelopeArea">
+
+    <div class="envelope" id="envelope">
+
+        <div class="heart">♥</div>
+
+    </div>
+
+    <div class="envelope-text">
+        A little something for you.
+    </div>
+
+    <div class="click">
+        CLICK TO OPEN
+    </div>
+
+</div>
+
+
+<script>
+
+// ==================================
+// 1. BACKGROUND STARS
+// ==================================
+
+const stars = document.getElementById("stars");
+
+for (let i = 0; i < 130; i++) {
+
+    const star = document.createElement("span");
+
+    star.className = "star";
+
+    star.textContent = "✦";
+
+    star.style.left = Math.random() * 100 + "%";
+
+    star.style.top = Math.random() * 100 + "%";
+
+    star.style.fontSize = (5 + Math.random() * 10) + "px";
+
+    star.style.animationDelay = Math.random() * 3 + "s";
+
+    stars.appendChild(star);
+
+}
+
+
+// ==================================
+// 2. FLOWER AND STAR SHOWER
+// ==================================
+
+const rain = document.getElementById("rain");
+
+const symbols = [
+    "🌸", "🌺", "🌼", "🌷",
+    "✦", "✧", "✨", "❀",
+    "🌹", "💮", "✧"
+];
+
+function createFallingParticle() {
+
+    const item = document.createElement("div");
+
+    item.className = "falling";
+
+    item.textContent =
+        symbols[Math.floor(Math.random() * symbols.length)];
+
+    const x = Math.random() * 100;
+
+    const size = 13 + Math.random() * 25;
+
+    const duration = 3.5 + Math.random() * 3;
+
+    const delay = Math.random() * 2.5;
+
+    const rotation = (Math.random() * 900 - 450) + "deg";
+
+
+ // CREATE A FULL FLOWER MOUNTAIN
+
+const distanceFromCenter = Math.abs(x - 50) / 50;
+
+// Higher centre, lower edges
+const mountainHeight =
+    180 + (1 - distanceFromCenter) * 280;
+
+// Top boundary of the mountain
+const mountainTop =
+    window.innerHeight - mountainHeight;
+
+// Random position INSIDE the mountain
+// This fills the entire mountain, not just its outline.
+
+const landing =
+    mountainTop +
+    Math.random() * (window.innerHeight - mountainTop - 35);
+
+
+    item.style.setProperty("--x", x + "%");
+
+    item.style.setProperty("--size", size + "px");
+
+    item.style.setProperty("--duration", duration + "s");
+
+    item.style.setProperty("--delay", delay + "s");
+
+    item.style.setProperty("--rotation", rotation);
+
+    item.style.setProperty("--landing", landing + "px");
+
+
+    rain.appendChild(item);
+
+}
+
+
+// ==================================
+// 3. START THE SHOWER
+// ==================================
+
+const intro = document.getElementById("intro");
+
+const mountain = document.getElementById("mountain");
+
+const glow = document.getElementById("glow");
+
+const envelopeArea = document.getElementById("envelopeArea");
+
+
+setTimeout(() => {
+
+    intro.classList.add("hide");
+
+    // 280 falling flowers and stars
+
+    for (let i = 0; i < 650; i++) {
+
+        createFallingParticle();
+
+    }
+
+}, 2000);
+
+
+// ==================================
+// 4. EVERYTHING SETTLES
+// ==================================
+
+setTimeout(() => {
+
+    mountain.classList.add("show");
+
+}, 8500);
+
+
+// ==================================
+// 5. MOUNTAIN STARTS SHAKING
+// ==================================
+
+setTimeout(() => {
+
+    mountain.classList.add("shake");
+
+}, 10000);
+
+
+// ==================================
+// 6. GLOWING LIGHT APPEARS
+// ==================================
+
+setTimeout(() => {
+
+    mountain.classList.remove("shake");
+
+    glow.classList.add("show");
+
+}, 11500);
+
+
+// ==================================
+// 7. LETTER EMERGES
+// ==================================
+
+setTimeout(() => {
+
+    envelopeArea.classList.add("show");
+
+}, 12500);
+
+
+// ==================================
+// 8. OPEN THE LETTER
+// ==================================
+
+document.getElementById("envelope")
+.addEventListener("click", () => {
+
+    window.location.href = "letter.html";
+
+});
+
+</script>
+
+</body>
+</html>
